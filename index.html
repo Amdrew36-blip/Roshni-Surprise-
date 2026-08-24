@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Roshni</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(180deg, #ff758c 0%, #ff7eb3 50%, #d81b60 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 20px;
+        }
+        .tag {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(5px);
+            padding: 8px 22px;
+            border-radius: 20px;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 38px;
+            font-style: italic;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        p {
+            font-size: 15px;
+            max-width: 310px;
+            line-height: 1.4;
+            opacity: 0.95;
+            margin-bottom: 25px;
+        }
+        .gift-box {
+            width: 130px;
+            height: 130px;
+            background: #ff527b;
+            border-radius: 20px;
+            position: relative;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ribbon-v { position: absolute; width: 28px; height: 100%; background: #ffc107; }
+        .ribbon-h { position: absolute; height: 28px; width: 100%; background: #ffc107; }
+        .bow { position: absolute; top: -14px; font-size: 32px; z-index: 2; }
+        
+        .play-btn {
+            background: rgba(130, 20, 50, 0.4);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.25);
+            padding: 14px 22px;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 320px;
+        }
+        .player {
+            background: #fff;
+            color: #333;
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .player-icon {
+            width: 32px; height: 32px; background: #d81b60; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; color: #fff; font-size: 14px;
+        }
+        .player-text { text-align: left; font-size: 12px; }
+        .player-title { font-weight: bold; }
+        .player-status { color: #666; font-size: 11px; }
+    </style>
+</head>
+<body>
+
+    <div class="tag">✨ SPECIAL BIRTHDAY SURPRISE ✨</div>
+    <h1>Happy Birthday<br>Roshni! ❤️</h1>
+    <p>Meri Zindagi Ki Roshni Ke Liye Ek Chota Sa Pyar Bhara Surprise... From Karan</p>
+
+    <div class="gift-box">
+        <div class="bow">🎀</div>
+        <div class="ribbon-v"></div>
+        <div class="ribbon-h"></div>
+    </div>
+
+    <button class="play-btn" onclick="playAudio()">
+        🎁 Tap to Open Birthday Surprise & Play Song 🎶
+    </button>
+
+    <div class="player">
+        <div class="player-icon">🎵</div>
+        <div class="player-text">
+            <div class="player-title">Hawayein 🎶</div>
+            <div class="player-status" id="statusText">Playing... 🎵</div>
+        </div>
+    </div>
+
+    <audio id="bgSong" loop autoplay>
+        <source src="Hawayein.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const song = document.getElementById('bgSong');
+        function playAudio() {
+            song.play();
+        }
+        document.body.addEventListener('click', () => {
+            song.play();
+        }, { once: true });
+    </script>
+</body>
+</html>
